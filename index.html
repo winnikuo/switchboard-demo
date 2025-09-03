@@ -236,20 +236,42 @@
                 <h2>Thermographic Imaging</h2>
             </div>
             <div class="content">
+                <div class="thermal-instructions">
+                    <h3>📋 Capture Instructions</h3>
+                    <div class="instruction-card">
+                        <p><strong>Required Images (Minimum 2):</strong></p>
+                        <ul>
+                            <li>🔌 <strong>Main breaker connections</strong> - Focus on all connection points</li>
+                            <li>⚡ <strong>Bus bar connections</strong> - Capture junction points and terminals</li>
+                            <li>🔧 <strong>Load connections</strong> - Individual circuit breaker connections</li>
+                            <li>📊 <strong>Panel overview</strong> - Full panel thermal profile</li>
+                        </ul>
+                        <div class="capture-progress">
+                            <span id="capture-count">0 of 2+ images captured</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="camera-container">
                     <video id="camera-feed" autoplay playsinline></video>
                     <canvas id="camera-overlay"></canvas>
                 </div>
                 
                 <div class="camera-controls">
-                    <button id="capture-btn" class="btn-primary">Capture Image</button>
-                    <button id="upload-btn" class="btn-secondary">Upload Image</button>
-                    <button id="switch-camera" class="btn-secondary">Switch Camera</button>
+                    <button id="capture-btn" class="btn-primary">📸 Capture Image</button>
+                    <button id="upload-btn" class="btn-secondary">📁 Upload Image</button>
+                    <button id="switch-camera" class="btn-secondary">🔄 Switch Camera</button>
                     <input type="file" id="image-upload" accept="image/*" style="display: none;">
                 </div>
                 
                 <div id="captured-images" class="image-gallery">
                     <!-- Captured images will appear here -->
+                </div>
+
+                <div class="camera-navigation">
+                    <button id="continue-inspection" class="btn-success" disabled>
+                        ✅ Continue to Next Step
+                    </button>
                 </div>
             </div>
         </div>

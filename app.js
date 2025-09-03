@@ -135,6 +135,10 @@ class SwitchboardApp {
             this.switchCamera();
         });
 
+        document.getElementById('continue-inspection').addEventListener('click', () => {
+            this.continueFromCamera();
+        });
+
         // Results actions
         document.getElementById('generate-report').addEventListener('click', () => {
             this.generateReport();
@@ -438,6 +442,7 @@ class SwitchboardApp {
         const gallery = document.getElementById('captured-images');
         gallery.innerHTML = this.capturedImages.map((img, index) => `
             <div class="captured-image">
+                <button class="delete-image" onclick="app.deleteImage(${index})" title="Delete image">×</button>
                 <img src="${img.data}" alt="Thermal Image ${index + 1}">
                 <div class="image-info">
                     <small>Max: ${img.temperature.max}°C</small>
@@ -445,11 +450,82 @@ class SwitchboardApp {
             </div>
         `).join('');
 
+        // Update progress counter
+        this.updateCaptureProgress();
+
         // Update preview in inspection step
         const preview = document.getElementById('captured-preview');
         if (preview) {
             preview.innerHTML = `<p>${this.capturedImages.length} image(s) captured</p>`;
         }
+
+        // Enable/disable continue button
+        this.updateContinueButton();
+    }
+
+    updateCaptureProgress() {
+        const progressElement = document.getElementById('capture-count');
+        if (progressElement) {
+            const count = this.capturedImages.length;
+            const minRequired = 2;
+            progressElement.textContent = `${count} of ${minRequired}+ images captured`;
+            
+            if (count >= minRequired) {
+                progressElement.style.color = '#28a745';
+                progressElement.style.fontWeight = '600';
+            } else {
+                progressElement.style.color = '#1565c0';
+                progressElement.style.fontWeight = '500';
+            }
+        }
+    }
+
+    updateContinueButton() {
+        const continueBtn = document.getElementById('continue-inspection');
+        if (continueBtn) {
+            const hasMinImages = this.capturedImages.length >= 2;
+            continueBtn.disabled = !hasMinImages;
+            
+            if (hasMinImages) {
+                continueBtn.textContent = '✅ Continue to Next Step';
+                continueBtn.classList.remove('btn-secondary');
+                continueBtn.classList.add('btn-success');
+            } else {
+                continueBtn.textContent = `📸 Capture ${2 - this.capturedImages.length} more image(s)`;
+                continueBtn.classList.remove('btn-success');
+                continueBtn.classList.add('btn-secondary');
+            }
+        }
+    }
+
+    deleteImage(index) {
+        if (confirm('Are you sure you want to delete this image?')) {
+            this.capturedImages.splice(index, 1);
+            this.updateCapturedImagesDisplay();
+        }
+    }
+
+    continueFromCamera() {
+        if (this.capturedImages.length < 2) {
+            alert('Please capture at least 2 thermal images before continuing.');
+            return;
+        }
+
+        // Stop camera stream
+        if (this.currentStream) {
+            this.currentStream.getTracks().forEach(track => track.stop());
+            this.currentStream = null;
+        }
+
+        // Save thermal imaging data and continue to next step
+        const thermalData = {
+            thermal_images: this.capturedImages,
+            max_temperature: Math.max(...this.capturedImages.map(img => parseFloat(img.temperature.max))).toString(),
+            thermal_notes: ''
+        };
+
+        this.inspectionData['thermal-imaging'] = thermalData;
+        this.nextInspectionStep();
     }
 
     triggerImageUpload() {
