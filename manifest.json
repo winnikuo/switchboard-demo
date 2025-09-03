@@ -1,0 +1,66 @@
+{
+  "name": "Switchboard Inspector - ACME Asset Management",
+  "short_name": "Switchboard Inspector",
+  "description": "Mobile app for thermographic inspection of switchboards and electrical equipment",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#232F3E",
+  "theme_color": "#232F3E",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiMyMzJGM0UiLz4KPHBhdGggZD0iTTQ4IDQ4SDk2VjE0NEg0OFY0OFoiIGZpbGw9IiNGRjk5MDAiLz4KPHA+dGggZD0iTTExMiA0OEgxNDRWMTQ0SDExMlY0OFoiIGZpbGw9IiNGRjk5MDAiLz4KPHA+dGggZD0iTTQ4IDE2MEgxNDRWMTc2SDQ4VjE2MFoiIGZpbGw9IiNGRjk5MDAiLz4KPHA+dGggZD0iTTY0IDY0SDgwVjEyOEg2NFY2NFoiIGZpbGw9IiMyMzJGM0UiLz4KPHA+dGggZD0iTTEyOCA2NEgxMzZWMTI4SDEyOFY2NFoiIGZpbGw9IiMyMzJGM0UiLz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9IiMyMzJGM0UiLz4KPHA+dGggZD0iTTEyOCAxMjhIMjU2VjM4NEgxMjhWMTI4WiIgZmlsbD0iI0ZGOTkwMCIvPgo8cGF0aCBkPSJNMjk2IDEyOEgzODRWMzg0SDI5NlYxMjhaIiBmaWxsPSIjRkY5OTAwIi8+CjxwYXRoIGQ9Ik0xMjggNDI2SDM4NFY0NjhIMTI4VjQyNloiIGZpbGw9IiNGRjk5MDAiLz4KPHA+dGggZD0iTTE2MCAxNjBIMjI0VjM1MkgxNjBWMTYwWiIgZmlsbD0iIzIzMkYzRSIvPgo8cGF0aCBkPSJNMzIwIDE2MEgzNTJWMzUySDMyMFYxNjBaIiBmaWxsPSIjMjMyRjNFIi8+Cjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2OCIgdmlld0JveD0iMCAwIDMyMCA1NjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iNTY4IiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iODAiIGZpbGw9IiMyMzJGM0UiLz4KPHA+ZXh0IHg9IjE2IiB5PSI0MCIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCI+U3dpdGNoYm9hcmQgSW5zcGVjdG9yPC90ZXh0Pgo8cmVjdCB4PSIxNiIgeT0iMTAwIiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjEyMCIgcng9IjgiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNFMEUwRTAiLz4KPHA+ZXh0IHg9IjMyIiB5PSIxMzAiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCI+V08tMjAyNC0wMDE8L3RleHQ+CjxyZWN0IHg9IjE2IiB5PSIyNDAiIHdpZHRoPSIyODgiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI0UwRTBFMCIvPgo8dGV4dCB4PSIzMiIgeT0iMjcwIiBmaWxsPSIjMzMzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPldPLTIwMjQtMDAyPC90ZXh0Pgo8L3N2Zz4=",
+      "sizes": "320x568",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "features": [
+    "Cross Platform",
+    "fast",
+    "simple"
+  ],
+  "shortcuts": [
+    {
+      "name": "New Inspection",
+      "short_name": "Inspect",
+      "description": "Start a new switchboard inspection",
+      "url": "/?action=new-inspection",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTIiIGZpbGw9IiNGRjk5MDAiLz4KPHA+YXRoIGQ9Ik00OCAyNFY3MiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHA+YXRoIGQ9Ik0yNCA0OEg3MiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Work Orders",
+      "short_name": "Orders",
+      "description": "View assigned work orders",
+      "url": "/?action=work-orders",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTIiIGZpbGw9IiMyMzJGM0UiLz4KPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI0IiBmaWxsPSIjRkY5OTAwIi8+Cjwvc3ZnPg==",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

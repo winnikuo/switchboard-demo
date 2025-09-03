@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switchboard Inspector - ACME Asset Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#232F3E">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="header">
+                <div class="logo">
+                    <h1>Switchboard Inspector</h1>
+                    <p>ACME Asset Management</p>
+                </div>
+            </div>
+            <div class="content">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="technician-id">Technician ID</label>
+                        <input type="text" id="technician-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <div class="header">
+                <h2>Work Orders</h2>
+                <div class="user-info">
+                    <span id="user-name">Tech-001</span>
+                    <button id="logout-btn" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+            <div class="content">
+                <div class="work-orders">
+                    <div class="work-order-card" data-order-id="WO-2024-001">
+                        <div class="order-header">
+                            <h3>WO-2024-001</h3>
+                            <span class="status assigned">Assigned</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Site:</strong> Seattle Data Center - Building A</p>
+                            <p><strong>Equipment:</strong> Switchboard Panel SB-A-101</p>
+                            <p><strong>Type:</strong> Preventive Maintenance Inspection</p>
+                            <p><strong>Due:</strong> Today, 5:00 PM</p>
+                        </div>
+                        <button class="btn-primary start-inspection">Start Inspection</button>
+                    </div>
+                    
+                    <div class="work-order-card" data-order-id="WO-2024-002">
+                        <div class="order-header">
+                            <h3>WO-2024-002</h3>
+                            <span class="status in-progress">In Progress</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Site:</strong> Portland Data Center - Building B</p>
+                            <p><strong>Equipment:</strong> Switchboard Panel SB-B-205</p>
+                            <p><strong>Type:</strong> Routine Thermal Survey</p>
+                            <p><strong>Due:</strong> Tomorrow, 2:00 PM</p>
+                        </div>
+                        <button class="btn-primary continue-inspection">Continue Inspection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site Navigation Screen -->
+        <div id="navigation-screen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="goBack()">← Back</button>
+                <h2>Site Navigation</h2>
+            </div>
+            <div class="content">
+                <div class="navigation-info">
+                    <h3>📍 Site Location</h3>
+                    <div class="address-card">
+                        <div class="address-details">
+                            <h4 id="site-address">Seattle Data Center - Building A</h4>
+                            <p id="full-address">1234 Data Center Way, Seattle, WA 98101</p>
+                            <p class="coordinates">GPS: 47.6062° N, 122.3321° W</p>
+                        </div>
+                        <button id="open-maps-btn" class="btn-primary">
+                            🗺️ Open in Google Maps
+                        </button>
+                    </div>
+                </div>
+
+                <div class="access-info">
+                    <h3>🔑 Access Instructions</h3>
+                    <div class="info-card">
+                        <ul>
+                            <li><strong>Building Access:</strong> Use main entrance, badge required</li>
+                            <li><strong>Equipment Room:</strong> Basement Level B1, Room B1-101</li>
+                            <li><strong>Key Code:</strong> 4829 (if badge fails)</li>
+                            <li><strong>Site Contact:</strong> Mike Johnson - (206) 555-0123</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="travel-info">
+                    <h3>🚗 Travel Information</h3>
+                    <div class="info-card">
+                        <div class="travel-details">
+                            <div class="travel-item">
+                                <span class="label">Estimated Travel Time:</span>
+                                <span class="value">15-20 minutes</span>
+                            </div>
+                            <div class="travel-item">
+                                <span class="label">Parking:</span>
+                                <span class="value">Visitor parking available in front</span>
+                            </div>
+                            <div class="travel-item">
+                                <span class="label">Best Route:</span>
+                                <span class="value">I-5 North to Exit 165</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="arrived-btn" class="btn-success">
+                    ✅ I've Arrived at Site
+                </button>
+            </div>
+        </div>
+
+        <!-- Work Order Details Screen -->
+        <div id="work-order-screen" class="screen">
+            <div class="header">
+                <button id="back-to-dashboard" class="btn-back">← Back</button>
+                <h2 id="work-order-title">WO-2024-001</h2>
+            </div>
+            <div class="content">
+                <div class="order-info">
+                    <h3>Inspection Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Site Location:</label>
+                            <span>Seattle Data Center - Building A</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Equipment ID:</label>
+                            <span>SB-A-101</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Voltage Rating:</label>
+                            <span>480V, 3-Phase</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Last Inspection:</label>
+                            <span>6 months ago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="safety-notice">
+                    <h4>⚠️ Safety Requirements</h4>
+                    <ul>
+                        <li>PPE required: Safety glasses, insulated gloves</li>
+                        <li>Thermal camera calibration verification required</li>
+                        <li>Work area must be secured and clear of hazards</li>
+                        <li>Emergency contact: (206) 555-0199</li>
+                    </ul>
+                </div>
+                
+                <button id="begin-inspection" class="btn-primary">Begin Safety Checklist</button>
+            </div>
+        </div>
+
+        <!-- Safety Checklist Screen -->
+        <div id="safety-screen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="goBack()">← Back</button>
+                <h2>Safety Checklist</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 20%"></div>
+                </div>
+            </div>
+            <div class="content">
+                <form id="safety-form">
+                    <div class="checklist">
+                        <div class="check-item">
+                            <input type="checkbox" id="ppe-check" required>
+                            <label for="ppe-check">PPE verified (safety glasses, insulated gloves)</label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="equipment-check" required>
+                            <label for="equipment-check">Thermal camera calibrated and ready</label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="area-check" required>
+                            <label for="area-check">Work area secured and clear of hazards</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Proceed to Inspection</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Inspection Workflow Screen -->
+        <div id="inspection-screen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="goBack()">← Back</button>
+                <h2>Inspection Workflow</h2>
+                <div class="progress-bar">
+                    <div class="progress" id="inspection-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="content">
+                <div id="current-step" class="inspection-step">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+                
+                <div class="step-navigation">
+                    <button id="skip-step" class="btn-secondary">Skip Step</button>
+                    <button id="next-step" class="btn-primary">Next Step</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera Screen -->
+        <div id="camera-screen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="goBack()">← Back</button>
+                <h2>Thermographic Imaging</h2>
+            </div>
+            <div class="content">
+                <div class="camera-container">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <canvas id="camera-overlay"></canvas>
+                </div>
+                
+                <div class="camera-controls">
+                    <button id="capture-btn" class="btn-primary">Capture Image</button>
+                    <button id="upload-btn" class="btn-secondary">Upload Image</button>
+                    <button id="switch-camera" class="btn-secondary">Switch Camera</button>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div id="captured-images" class="image-gallery">
+                    <!-- Captured images will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Review Screen -->
+        <div id="results-screen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="goBack()">← Back</button>
+                <h2>Results Review</h2>
+            </div>
+            <div class="content">
+                <div class="results-summary">
+                    <h3>Inspection Summary</h3>
+                    <div id="results-data">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="recommendations">
+                    <h3>Recommendations</h3>
+                    <div id="ai-recommendations">
+                        <!-- AI-generated recommendations will appear here -->
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="generate-report" class="btn-primary">Generate Report</button>
+                    <button id="submit-results" class="btn-success">Submit & Close Work Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skip Step Modal -->
+        <div id="skip-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Skip Step</h3>
+                    <button class="modal-close" id="modal-close-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <p>Why are you skipping this step?</p>
+                    <div class="form-group">
+                        <label for="skip-reason">Reason for skipping</label>
+                        <select id="skip-reason">
+                            <option value="">Select reason...</option>
+                            <option value="equipment-unavailable">Equipment not available</option>
+                            <option value="safety-concern">Safety concern</option>
+                            <option value="site-specific">Site-specific variation</option>
+                            <option value="already-completed">Already completed</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skip-notes">Additional notes (optional)</label>
+                        <textarea id="skip-notes" placeholder="Enter any additional details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="cancel-skip" class="btn-secondary">Cancel</button>
+                    <button id="confirm-skip" class="btn-primary">Skip Step</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
